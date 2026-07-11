@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Apollo AI — Asisten AI Indonesia</title>
+<meta name="description" content="Apollo AI — Platform AI generasi baru untuk Indonesia. 9 model AI premium, gratis, tanpa install."/>
+<meta property="og:title" content="Apollo AI — Asisten AI Indonesia"/>
+<meta property="og:description" content="9 model AI kelas dunia. Gratis. Untuk Indonesia."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0B0B0D;color:#F5F5F0;font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+
+:root{
+  --bg0:#0B0B0D;--bg1:#141416;--panel:#18181B;--panel2:#1E1E22;
+  --ink:#0B0B0D;--paper:#F5F5F0;--yellow:#FFC61A;
+  --violet:#7C3AED;--cyan:#00D9FF;
+  --line:#F5F5F0;--line-dim:rgba(245,245,240,.16);--muted:#8E8E95;--rs:14px;
+}
+
+.display{font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-0.01em;line-height:0.95;text-transform:uppercase}
+.heading{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.01em}
+
+.yellow{color:var(--yellow)}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:var(--yellow);border-radius:10px}
+
+.outline-card{border:3px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:6px 6px 0 rgba(245,245,240,.08);transition:transform .18s ease, box-shadow .18s ease}
+.outline-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 rgba(255,198,26,.25)}
+
+.badge-tag{display:inline-flex;align-items:center;gap:6px;background:var(--yellow);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:6px 12px;border-radius:8px;border:2px solid var(--ink)}
+.badge-outline{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--paper);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:5px 11px;border-radius:8px;border:2px solid var(--line-dim)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;background:rgba(11,11,13,.85);backdrop-filter:blur(16px);border-bottom:3px solid var(--line)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-gem{width:38px;height:38px;border-radius:10px;overflow:hidden;border:2px solid var(--line);flex-shrink:0}
+.nav-brand{font-family:'Archivo Black',sans-serif;font-size:16px;color:var(--paper);text-transform:uppercase;letter-spacing:.5px}
+.nav-brand span{color:var(--yellow)}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-link{padding:9px 16px;font-size:13px;font-weight:600;color:var(--muted);border-radius:10px;cursor:pointer;transition:all .15s;text-decoration:none;border:2px solid transparent}
+.nav-link:hover{color:var(--paper);border-color:var(--line-dim)}
+.nav-cta{padding:11px 22px;background:var(--yellow);border:2px solid var(--ink);border-radius:10px;color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;transition:all .15s;box-shadow:3px 3px 0 var(--paper)}
+.nav-cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--paper)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:2px solid var(--line-dim);border-radius:8px}
+.hamburger span{width:20px;height:2px;background:var(--paper);border-radius:2px;display:block}
+
+.mobile-menu{display:none;position:fixed;top:66px;left:0;right:0;background:rgba(11,11,13,.98);backdrop-filter:blur(20px);border-bottom:3px solid var(--line);z-index:99;padding:16px 20px;flex-direction:column;gap:6px}
+.mobile-menu.open{display:flex}
+.mob-link{padding:13px 16px;font-size:14px;font-weight:600;color:var(--muted);border-radius:10px;text-decoration:none;display:block;border:2px solid transparent}
+.mob-link:hover{color:var(--paper);border-color:var(--line-dim)}
+
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:80px;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-10%;right:-10%;width:60%;height:80%;background:radial-gradient(ellipse,rgba(255,198,26,.14),transparent 65%);pointer-events:none}
+.hero-strip{position:absolute;top:78px;left:0;right:0;height:3px;background:var(--yellow);display:flex}
+.hero-strip span{flex:1;border-right:3px solid var(--bg0)}
+
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;width:100%}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px}
+.hero-title{font-size:clamp(44px,6.4vw,84px);margin-bottom:20px}
+.hero-title .line2{display:block;-webkit-text-stroke:2px var(--paper);color:transparent}
+.hero-title .line3{display:block;color:var(--yellow)}
+.hero-sub{font-size:16px;color:var(--muted);line-height:1.75;margin-bottom:32px;max-width:460px;font-weight:500}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.btn-hero{padding:15px 28px;border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:all .16s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:3px solid var(--ink)}
+.btn-hero.primary{background:var(--yellow);color:var(--ink);box-shadow:5px 5px 0 var(--paper)}
+.btn-hero.primary:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--paper)}
+.btn-hero.secondary{background:var(--ink);color:var(--paper);border-color:var(--line);box-shadow:5px 5px 0 rgba(245,245,240,.15)}
+.btn-hero.secondary:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 rgba(245,245,240,.15)}
+.hero-stats-row{display:flex;gap:10px;flex-wrap:wrap}
+.hero-stat-chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--line-dim);border-radius:10px;font-size:12px;color:var(--muted);font-weight:600}
+.hero-stat-chip b{color:var(--paper)}
+
+.hero-panel{position:relative}
+.hero-feature-card{border:3px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1a1420,#0e0a12);box-shadow:8px 8px 0 rgba(255,198,26,.2);position:relative;aspect-ratio:4/5}
+.hfc-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(124,58,237,.4),transparent 55%),radial-gradient(ellipse at 80% 90%,rgba(0,217,255,.25),transparent 50%)}
+.hfc-orbit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.hfc-logo-big{width:52%;filter:drop-shadow(0 10px 30px rgba(255,198,26,.3))}
+.hfc-badge{position:absolute;top:18px;left:18px;z-index:3}
+.hfc-caption{position:absolute;bottom:0;left:0;right:0;padding:22px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);z-index:3}
+.hfc-caption-title{font-family:'Archivo Black',sans-serif;font-size:22px;color:var(--paper);text-transform:uppercase;line-height:1.05}
+.hfc-caption-sub{font-size:11px;color:var(--yellow);font-weight:700;letter-spacing:1px;margin-top:6px;text-transform:uppercase}
+
+.stats-band{border-top:3px solid var(--line);border-bottom:3px solid var(--line);background:var(--panel)}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-item{text-align:center;padding:28px 20px;border-right:3px solid var(--line-dim)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Archivo Black',sans-serif;font-size:38px;color:var(--yellow)}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:1px;font-weight:700;text-transform:uppercase}
+
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:44px}
+.sec-icon{width:42px;height:42px;background:var(--yellow);border:2px solid var(--ink);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.sec-title-row{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sec-title{font-size:clamp(24px,3.2vw,34px)}
+.sec-link{font-size:12.5px;font-weight:700;color:var(--yellow);text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat-card{padding:26px;position:relative}
+.feat-ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;border:2px solid var(--line)}
+.feat-ico.y{background:var(--yellow);color:var(--ink)}
+.feat-ico.v{background:transparent;color:var(--paper)}
+.feat-name{font-family:'Space Grotesk',sans-serif;font-size:16.5px;font-weight:700;color:var(--paper);margin-bottom:8px}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+.rank-list{display:flex;flex-direction:column;gap:10px}
+.rank-row{display:flex;align-items:center;gap:16px;padding:16px 18px;border:3px solid var(--line);border-radius:14px;background:var(--panel);transition:all .15s}
+.rank-row:hover{border-color:var(--yellow);transform:translateX(4px)}
+.rank-num{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',sans-serif;font-size:14px;border:2px solid var(--ink)}
+.rank-num.n1{background:var(--yellow);color:var(--ink)}
+.rank-num.n2,.rank-num.n3{background:var(--cyan);color:var(--ink)}
+.rank-num.free{background:var(--panel2);color:var(--paper);border-color:var(--line-dim)}
+.rank-info{flex:1;min-width:0}
+.rank-name{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--paper)}
+.rank-base{font-size:11px;color:var(--muted);margin-top:2px;font-family:'JetBrains Mono',monospace}
+.rank-star{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);flex-shrink:0}
+.rank-star b{color:var(--yellow);font-family:'Space Grotesk',sans-serif}
+
+.modes-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.mode-tab{padding:10px 16px;border:2px solid var(--line-dim);border-radius:10px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s;background:transparent;display:flex;align-items:center;gap:7px}
+.mode-tab:hover{border-color:var(--line-dim);color:var(--paper)}
+.mode-tab.active{background:var(--yellow);border-color:var(--ink);color:var(--ink);font-weight:800}
+
+.demo-panel{padding:0;overflow:hidden}
+.demo-header{padding:16px 20px;border-bottom:3px solid var(--line);display:flex;align-items:center;gap:10px;background:var(--panel2)}
+.demo-dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.demo-label{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);margin-left:4px}
+.demo-body{padding:24px;display:flex;flex-direction:column;gap:16px;min-height:220px}
+.demo-msg{display:flex;gap:11px;max-width:88%}
+.demo-msg.user{flex-direction:row-reverse;margin-left:auto}
+.demo-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;border:2px solid var(--line)}
+.demo-av.ai{background:var(--yellow);color:var(--ink);font-weight:800}
+.demo-av.user{background:var(--panel2);font-weight:700;font-size:11px}
+.demo-bubble{padding:12px 16px;border-radius:14px;font-size:13.5px;line-height:1.65;border:2px solid var(--line-dim)}
+.demo-msg.ai .demo-bubble{background:var(--panel2)}
+.demo-msg.user .demo-bubble{background:var(--yellow);color:var(--ink);font-weight:600;border-color:var(--ink)}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.price-card{padding:28px 24px;display:flex;flex-direction:column;position:relative}
+.price-card.hot{background:var(--yellow);border-color:var(--ink);box-shadow:6px 6px 0 rgba(0,217,255,.35)}
+.price-card.hot .price-badge,.price-card.hot .price-period,.price-card.hot .price-feat{color:var(--ink)}
+.price-card.hot .price-feat .tick{color:var(--ink)}
+.price-ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--yellow);font-family:'Space Grotesk',sans-serif;font-size:10.5px;font-weight:800;padding:5px 16px;border-radius:20px;white-space:nowrap;border:2px solid var(--yellow)}
+.price-badge{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.price-num{font-family:'Archivo Black',sans-serif;font-size:34px;color:var(--paper);line-height:1}
+.price-num sub{font-size:14px;font-weight:600;vertical-align:middle}
+.price-period{font-size:11.5px;color:var(--muted);margin:6px 0 20px}
+.price-line{height:2px;background:var(--line-dim);margin:0 0 18px}
+.price-card.hot .price-line{background:rgba(11,11,13,.2)}
+.price-feats{display:flex;flex-direction:column;gap:9px;margin-bottom:24px;flex:1}
+.price-feat{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.price-feat .tick{color:var(--yellow);flex-shrink:0;font-weight:800}
+.price-btn{padding:12px;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:800;text-align:center;text-decoration:none;border:2px solid var(--ink);transition:all .15s}
+.price-btn.dark{background:var(--ink);color:var(--paper);border-color:var(--line)}
+.price-btn.dark:hover{background:var(--yellow);color:var(--ink);border-color:var(--ink)}
+.price-btn.solid{background:var(--ink);color:var(--yellow)}
+.price-btn.solid:hover{transform:translateY(-2px)}
+
+.comm-cards{display:flex;gap:14px;flex-wrap:wrap}
+.comm-card{flex:1;min-width:220px;padding:22px;display:flex;align-items:center;gap:14px;text-decoration:none;cursor:pointer}
+.comm-ico{width:44px;height:44px;border-radius:11px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:2px solid var(--ink)}
+.comm-name{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--paper)}
+.comm-desc{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+footer{padding:64px 0 32px;border-top:3px solid var(--line)}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-gem{width:34px;height:34px;border-radius:9px;overflow:hidden;border:2px solid var(--line)}
+.footer-desc{font-size:12.5px;color:var(--muted);line-height:1.7;max-width:260px}
+.footer-col-title{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--paper);margin-bottom:14px}
+.footer-link{display:block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:9px;transition:color .15s}
+.footer-link:hover{color:var(--yellow)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:22px;border-top:2px solid var(--line-dim);font-size:11.5px;color:var(--muted)}
+.footer-bottom a{color:var(--muted);text-decoration:none;margin-left:16px}
+.footer-bottom a:hover{color:var(--yellow)}
+
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-sub{margin:0 auto 32px}
+  .hero-btns,.hero-stats-row{justify-content:center}
+  .hero-panel{max-width:340px;margin:0 auto}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .pricing-grid{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .stat-item:nth-child(2){border-right:none}
+}
+@media(max-width:640px){
+  section{padding:68px 0}
+  .features-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:1fr}
+  .stat-item{border-right:none;border-bottom:2px solid var(--line-dim)}
+  .stat-item:last-child{border-bottom:none}
+  .footer-inner{grid-template-columns:1fr}
+  .sec-title-row{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">
+    <div class="nav-gem">
+      <svg viewBox="0 0 36 36" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#FFC107"/></linearGradient>
+          <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00B2FF"/><stop offset="50%" stop-color="#0066FF"/><stop offset="100%" stop-color="#00B2FF"/></linearGradient>
+        </defs>
+        <rect width="36" height="36" fill="#0B1020"/>
+        <ellipse cx="18" cy="23" rx="15" ry="5.5" fill="none" stroke="url(#g2)" stroke-width="1.5" opacity="0.9" transform="rotate(-10,18,23)"/>
+        <line x1="18" y1="5" x2="8" y2="31" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="18" y1="5" x2="28" y2="31" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="11.5" y1="22" x2="24.5" y2="22" stroke="url(#g1)" stroke-width="2.3" stroke-linecap="round"/>
+        <circle cx="18" cy="5" r="2.5" fill="#FFD700"/>
+      </svg>
+    </div>
+    <div class="nav-brand">Apollo <span>AI</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#fitur" class="nav-link">Fitur</a>
+    <a href="#model" class="nav-link">Model</a>
+    <a href="#mode" class="nav-link">Mode</a>
+    <a href="#harga" class="nav-link">Harga</a>
+    <a href="#komunitas" class="nav-link">Komunitas</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <a href="https://apollo-ai-nine.vercel.app" class="nav-cta">Coba Gratis →</a>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#fitur" class="mob-link" onclick="toggleMenu()">Fitur</a>
+  <a href="#model" class="mob-link" onclick="toggleMenu()">Model</a>
+  <a href="#mode" class="mob-link" onclick="toggleMenu()">Mode</a>
+  <a href="#harga" class="mob-link" onclick="toggleMenu()">Harga</a>
+  <a href="#komunitas" class="mob-link" onclick="toggleMenu()">Komunitas</a>
+  <a href="https://apollo-ai-nine.vercel.app" class="mob-link" style="color:var(--yellow);font-weight:800">Coba Gratis →</a>
+</div>
+
+<section class="hero">
+  <div class="hero-strip"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="badge-tag">⚡ Elite Reader</span>
+          <span class="badge-outline">AI Indonesia</span>
+        </div>
+        <h1 class="display hero-title">
+          Asisten AI
+          <span class="line2">Generasi</span>
+          <span class="line3">Baru.</span>
+        </h1>
+        <p class="hero-sub">9 model AI kelas dunia dalam satu platform. Voice input, Mode PDF, 53+ mode khusus — gratis untuk Indonesia.</p>
+        <div class="hero-btns">
+          <a href="https://apollo-ai-nine.vercel.app" class="btn-hero primary">⚡ Mulai Gratis</a>
+          <a href="#model" class="btn-hero secondary">Lihat Model →</a>
+        </div>
+        <div class="hero-stats-row">
+          <div class="hero-stat-chip">✓ <b>Tanpa</b> kartu kredit</div>
+          <div class="hero-stat-chip">✓ <b>Tanpa</b> install</div>
+          <div class="hero-stat-chip">✓ Semua browser</div>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-feature-card">
+          <div class="hfc-glow"></div>
+          <div class="hfc-badge"><span class="badge-tag">🔥 Must Try</span></div>
+          <div class="hfc-orbit">
+            <svg class="hfc-logo-big" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#FFC107"/></linearGradient>
+                <linearGradient id="hg2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00B2FF"/><stop offset="40%" stop-color="#0066FF"/><stop offset="100%" stop-color="#00B2FF"/></linearGradient>
+                <filter id="hglow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <filter id="hbglow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <ellipse cx="140" cy="158" rx="118" ry="38" fill="none" stroke="url(#hg2)" stroke-width="3" opacity="0.85" filter="url(#hbglow)" transform="rotate(-12,140,158)"/>
+              <circle cx="32" cy="140" r="6" fill="#00B2FF" opacity="0.9" filter="url(#hbglow)"/>
+              <g filter="url(#hglow)">
+                <line x1="140" y1="38" x2="72" y2="210" stroke="url(#hg1)" stroke-width="12" stroke-linecap="round"/>
+                <line x1="140" y1="38" x2="208" y2="210" stroke="url(#hg1)" stroke-width="12" stroke-linecap="round"/>
+                <line x1="94" y1="156" x2="186" y2="156" stroke="url(#hg1)" stroke-width="9" stroke-linecap="round"/>
+              </g>
+              <circle cx="140" cy="38" r="9" fill="#FFD700" opacity="0.95" filter="url(#hglow)"/>
+              <circle cx="140" cy="38" r="4" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="hfc-caption">
+            <div class="hfc-caption-title">Apollo AI Studio</div>
+            <div class="hfc-caption-sub">9 Model · 100% Gratis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-band">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">9</div><div class="stat-lbl">Model AI</div></div>
+      <div class="stat-item"><div class="stat-num">53+</div><div class="stat-lbl">Mode Khusus</div></div>
+      <div class="stat-item"><div class="stat-num">0Rp</div><div class="stat-lbl">Biaya Dasar</div></div>
+      <div class="stat-item"><div class="stat-num">128K</div><div class="stat-lbl">Token Konteks</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="fitur">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-icon">✨</div>
+      <div class="sec-title-row"><h2 class="heading sec-title">Fitur Unggulan</h2></div>
+    </div>
+    <div class="features-grid">
+      <div class="outline-card feat-card">
+        <div class="feat-ico y">🎤</div>
+        <div class="feat-name">Voice Input</div>
+        <div class="feat-desc">Kirim pesan suara langsung ke AI pakai Groq Whisper Turbo. Akurasi tinggi, transkripsi instan.</div>
+      </div>
+      <div class="outline-card feat-card">
+        <div class="feat-ico v">📄</div>
+        <div class="feat-name">Mode PDF</div>
+        <div class="feat-desc">Upload dokumen dan tanya jawab langsung tentang isinya. Extract otomatis + OCR untuk hasil scan.</div>
+      </div>
+      <div class="outline-card feat-card">
+        <div class="feat-ico y">📷</div>
+        <div class="feat-name">Analisis Gambar</div>
+        <div class="feat-desc">Kirim foto ke AI, dapat analisis mendalam. Didukung Apollo Scout — gratis untuk semua.</div>
+      </div>
+      <div class="outline-card feat-card">
+        <div class="feat-ico v">💻</div>
+        <div class="feat-name">Output File Kode</div>
+        <div class="feat-desc">Mode coding hasilkan file siap download — .py, .js, .html, dan lainnya.</div>
+      </div>
+      <div class="outline-card feat-card">
+        <div class="feat-ico y">🌐</div>
+        <div class="feat-name">Global Chat</div>
+        <div class="feat-desc">Ngobrol realtime dengan seluruh komunitas Apollo AI Indonesia.</div>
+      </div>
+      <div class="outline-card feat-card">
+        <div class="feat-ico v">🛡️</div>
+        <div class="feat-name">Keamanan Berlapis</div>
+        <div class="feat-desc">Deteksi jailbreak, proteksi XSS, dan monitoring keamanan 24/7.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-icon">📈</div>
+      <div class="sec-title-row">
+        <h2 class="heading sec-title">Top Model AI</h2>
+        <a href="https://apollo-ai-nine.vercel.app" class="sec-link">LIHAT SEMUA →</a>
+      </div>
+    </div>
+    <div class="rank-list">
+      <div class="rank-row"><div class="rank-num n1">1</div><div class="rank-info"><div class="rank-name">Apollo Core</div><div class="rank-base">llama-3.3-70b-versatile</div></div><div class="rank-star">★ <b>Default</b></div></div>
+      <div class="rank-row"><div class="rank-num n2">2</div><div class="rank-info"><div class="rank-name">Apollo Max</div><div class="rank-base">openai/gpt-oss-120b</div></div><div class="rank-star">👑 <b>Pro</b></div></div>
+      <div class="rank-row"><div class="rank-num n3">3</div><div class="rank-info"><div class="rank-name">Apollo Scout</div><div class="rank-base">llama-4-scout-17b (Vision)</div></div><div class="rank-star">📷 <b>Gratis</b></div></div>
+      <div class="rank-row"><div class="rank-num free">4</div><div class="rank-info"><div class="rank-name">Apollo Qwen</div><div class="rank-base">qwen/qwen3-32b</div></div><div class="rank-star">🌍 Multibahasa</div></div>
+      <div class="rank-row"><div class="rank-num free">5</div><div class="rank-info"><div class="rank-name">Apollo Code</div><div class="rank-base">openai/gpt-oss-20b</div></div><div class="rank-star">💻 Coding</div></div>
+      <div class="rank-row"><div class="rank-num free">6</div><div class="rank-info"><div class="rank-name">Apollo Compound</div><div class="rank-base">groq/compound</div></div><div class="rank-star">🤖 <b>Pro</b> · Agentic</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="mode">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-icon">🎛️</div>
+      <div class="sec-title-row"><h2 class="heading sec-title">53+ Mode AI</h2></div>
+    </div>
+    <div class="modes-tabs">
+      <button class="mode-tab active" onclick="setDemo(this,'coding','Buatkan fungsi Python baca CSV.','Tentu! Berikut fungsinya:
+
+import pandas as pd
+df = pd.read_csv(path)
+return df.head()
+
+File .py siap download! 💻')">💻 Coding</button>
+      <button class="mode-tab" onclick="setDemo(this,'matematika','Jelaskan Pythagoras dengan contoh.','a² + b² = c²
+
+Contoh: a=3, b=4
+→ c² = 9+16 = 25 → c=5 ✓
+
+Mudah kan? 😊')">🔢 Matematika</button>
+      <button class="mode-tab" onclick="setDemo(this,'bisnis','Strategi marketing kopi kecil.','1. Instagram First — foto estetik
+2. Kolaborasi lokal
+3. Loyalty via WhatsApp
+4. Promo happy hour
+
+Budget minimal, impact maksimal! 🚀')">💼 Bisnis</button>
+      <button class="mode-tab" onclick="setDemo(this,'kreatif','Tulis pembuka cerpen hujan Jakarta.','Hujan turun seperti biasa di Jakarta — deras, tanpa aba-aba. Tapi kali ini berbeda. Di antara ribuan tetes, satu orang berdiri diam...')">✨ Kreatif</button>
+    </div>
+    <div class="outline-card demo-panel">
+      <div class="demo-header">
+        <div class="demo-dot" style="background:#FF5F56"></div>
+        <div class="demo-dot" style="background:#FFBD2E"></div>
+        <div class="demo-dot" style="background:#27C93F"></div>
+        <div class="demo-label" id="demo-label-txt">mode: coding</div>
+      </div>
+      <div class="demo-body" id="demo-body">
+        <div class="demo-msg user"><div class="demo-av user">U</div><div class="demo-bubble" id="demo-q">Buatkan fungsi Python baca CSV.</div></div>
+        <div class="demo-msg ai"><div class="demo-av ai">A</div><div class="demo-bubble" id="demo-a" style="white-space:pre-wrap">Tentu! Berikut fungsinya:
+
+import pandas as pd
+df = pd.read_csv(path)
+return df.head()
+
+File .py siap download! 💻</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="harga">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-icon">💎</div>
+      <div class="sec-title-row"><h2 class="heading sec-title">Harga Berlangganan</h2></div>
+    </div>
+    <div class="pricing-grid">
+      <div class="outline-card price-card">
+        <div class="price-badge">FREE</div>
+        <div class="price-num">0<sub>Rp</sub></div>
+        <div class="price-period">Selamanya</div>
+        <div class="price-line"></div>
+        <div class="price-feats">
+          <div class="price-feat"><span class="tick">✓</span>20 pesan/hari</div>
+          <div class="price-feat"><span class="tick">✓</span>5 model AI</div>
+          <div class="price-feat"><span class="tick">✓</span>Voice & TTS</div>
+          <div class="price-feat"><span class="tick">✓</span>53+ mode AI</div>
+        </div>
+        <a href="https://apollo-ai-nine.vercel.app" class="price-btn dark">Mulai Gratis</a>
+      </div>
+      <div class="outline-card price-card">
+        <div class="price-badge">MINGGUAN</div>
+        <div class="price-num">14.9<sub>rb</sub></div>
+        <div class="price-period">7 hari · coba dulu</div>
+        <div class="price-line"></div>
+        <div class="price-feats">
+          <div class="price-feat"><span class="tick">✓</span>7 model AI</div>
+          <div class="price-feat"><span class="tick">✓</span>30 pesan/menit</div>
+          <div class="price-feat"><span class="tick">✓</span>Mode PDF teks</div>
+        </div>
+        <a href="https://apollo-ai-nine.vercel.app" class="price-btn dark">Coba 1 Minggu</a>
+      </div>
+      <div class="outline-card price-card hot">
+        <div class="price-ribbon">★ TERPOPULER</div>
+        <div class="price-badge">BULANAN</div>
+        <div class="price-num">39.9<sub>rb</sub></div>
+        <div class="price-period">30 hari · hemat 33%</div>
+        <div class="price-line"></div>
+        <div class="price-feats">
+          <div class="price-feat"><span class="tick">✓</span>9 model + Compound Mini</div>
+          <div class="price-feat"><span class="tick">✓</span>60 pesan/menit</div>
+          <div class="price-feat"><span class="tick">✓</span>PDF + OCR scan</div>
+          <div class="price-feat"><span class="tick">✓</span>Prioritas antrian</div>
+        </div>
+        <a href="https://apollo-ai-nine.vercel.app" class="price-btn solid">Pilih Bulanan →</a>
+      </div>
+      <div class="outline-card price-card">
+        <div class="price-badge">TAHUNAN</div>
+        <div class="price-num">199.9<sub>rb</sub></div>
+        <div class="price-period">365 hari · hemat 58%</div>
+        <div class="price-line"></div>
+        <div class="price-feats">
+          <div class="price-feat"><span class="tick">✓</span>Semua model + Compound</div>
+          <div class="price-feat"><span class="tick">✓</span>1 API key gratis</div>
+          <div class="price-feat"><span class="tick">✓</span>Badge 👑 Global Chat</div>
+        </div>
+        <a href="https://apollo-ai-nine.vercel.app" class="price-btn dark">Pilih Tahunan</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:22px;font-size:12px;color:var(--muted)">
+      Tidak punya uang tunai? Dapatkan kode Pro gratis via <a href="https://discord.gg/KSQ88HjGM" style="color:var(--yellow);font-weight:700">Discord</a> · kuota terbatas
+    </div>
+  </div>
+</section>
+
+<section id="komunitas">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-icon">💬</div>
+      <div class="sec-title-row"><h2 class="heading sec-title">Gabung Komunitas</h2></div>
+    </div>
+    <div class="comm-cards">
+      <a href="https://discord.gg/KSQ88HjGM" class="outline-card comm-card" target="_blank">
+        <div class="comm-ico">💬</div>
+        <div><div class="comm-name">Discord</div><div class="comm-desc">Server resmi Apollo AI</div></div>
+      </a>
+      <a href="https://chat.whatsapp.com/HthS8c13Fwn4INMmrpYfXe" class="outline-card comm-card" target="_blank">
+        <div class="comm-ico">📱</div>
+        <div><div class="comm-name">WhatsApp</div><div class="comm-desc">Grup komunitas aktif</div></div>
+      </a>
+      <a href="https://apollo-ai-nine.vercel.app" class="outline-card comm-card" target="_blank">
+        <div class="comm-ico">⚡</div>
+        <div><div class="comm-name">Apollo AI</div><div class="comm-desc">Buka platform sekarang</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-gem">
+            <svg viewBox="0 0 36 36" width="34" height="34" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#FFC107"/></linearGradient><linearGradient id="fg2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00B2FF"/><stop offset="50%" stop-color="#0066FF"/><stop offset="100%" stop-color="#00B2FF"/></linearGradient></defs><rect width="36" height="36" fill="#0B1020"/><ellipse cx="18" cy="23" rx="15" ry="5.5" fill="none" stroke="url(#fg2)" stroke-width="1.5" opacity="0.9" transform="rotate(-10,18,23)"/><line x1="18" y1="5" x2="8" y2="31" stroke="url(#fg1)" stroke-width="3" stroke-linecap="round"/><line x1="18" y1="5" x2="28" y2="31" stroke="url(#fg1)" stroke-width="3" stroke-linecap="round"/><line x1="11.5" y1="22" x2="24.5" y2="22" stroke="url(#fg1)" stroke-width="2.3" stroke-linecap="round"/><circle cx="18" cy="5" r="2.5" fill="#FFD700"/></svg>
+          </div>
+          <div style="font-family:'Archivo Black',sans-serif;font-size:15px;text-transform:uppercase">Apollo AI</div>
+        </div>
+        <p class="footer-desc">Platform AI generasi baru untuk Indonesia. 9 model premium, 53+ mode khusus, gratis untuk semua.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <a href="https://apollo-ai-nine.vercel.app" class="footer-link">Apollo AI App</a>
+        <a href="https://apollo-ai-nine.vercel.app/pdf-mode" class="footer-link">Mode PDF</a>
+        <a href="#" class="footer-link">Apollo API</a>
+        <a href="https://apollo-ai-nine.vercel.app" class="footer-link">FAQ</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Komunitas</div>
+        <a href="https://discord.gg/KSQ88HjGM" class="footer-link">Discord</a>
+        <a href="https://chat.whatsapp.com/HthS8c13Fwn4INMmrpYfXe" class="footer-link">WhatsApp</a>
+        <a href="#" class="footer-link">Feedback</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Tim</div>
+        <a href="#" class="footer-link">Iky — CEO</a>
+        <a href="#" class="footer-link">Lana — Designer</a>
+        <a href="#" class="footer-link">Dei — Community</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Apollo AI Indonesia · v4.3.0.0</div>
+      <div><a href="#">Kebijakan Privasi</a><a href="#">Syarat Layanan</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){ document.getElementById('mobile-menu').classList.toggle('open'); }
+function setDemo(btn, mode, q, a){
+  document.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('demo-label-txt').textContent = 'mode: '+mode;
+  document.getElementById('demo-q').textContent = q;
+  document.getElementById('demo-a').textContent = a;
+}
+</script>
+</body>
+</html>
